@@ -43,5 +43,3 @@ Aplicación web bancaria para la gestión de transacciones y préstamos. Este pr
   - **Pruebas unitarias:** Implementé el conjunto completo de tests del método de retirada de fondos, cubriendo importes inválidos, superación del límite máximo, fondos insuficientes y envío correcto de notificaciones, usando Mockito para aislar las dependencias.
   - **TDD — Cálculo del tipo de interés:** Apliqué el ciclo Red-Green-Refactor para implementar la lógica que calcula el tipo de interés como la suma del interés base del banco más el Euribor obtenido de una API externa, mockeando el servicio para garantizar pruebas deterministas.
   - **Prueba de sistema E2E (Selenium):** Verifiqué que el sistema rechaza correctamente una transferencia cuando no hay saldo suficiente, comprobando el mensaje de error y que el saldo permanece inalterado tras el intento fallido.
-
-*(Opcional: Añade aquí una captura de la app o de los pipelines en verde pasando los tests)*
