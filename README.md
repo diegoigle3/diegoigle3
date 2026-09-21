@@ -1,7 +1,6 @@
 ## 🚀 Proyectos Destacados
 
 ### 🍽️ Celis & Ud
-> 🔒 *Repositorio universitario privado — Código fuente disponible bajo petición.*
 
 Aplicación web enfocada en encontrar restaurantes sin gluten en la Comunidad de Madrid, con un sistema de gestión completo para usuarios y locales.
 
@@ -16,18 +15,9 @@ Aplicación web enfocada en encontrar restaurantes sin gluten en la Comunidad de
   - **Entidad Listas:** Desarrollé por completo la funcionalidad de listas personales de restaurantes: creación y eliminación de listas desde el perfil, y añadir o quitar restaurantes de una lista, integrando la lógica de negocio con las vistas dinámicas.
   - **Integración de ramas:** Actué como integrador del equipo, realizando los merges de las ramas de los compañeros y resolviendo conflictos, además de implementar el sistema de páginas de error personalizadas.
 
-<img width="1130" height="1875" alt="localhost_8443_ (2)" src="https://github.com/user-attachments/assets/8009eb85-a323-461e-a53b-ab0b0c3661c6" />
-
-*Vista principal de la aplicación*
-
-<img width="1121" height="1784" alt="localhost_8443_restaurant_1" src="https://github.com/user-attachments/assets/a94fd2de-4c43-4802-93b4-6b5d56f8b5ee" />
-
-*Página de detalles de restaurante*
-
 ---
 
 ### 🏦 BankingApp
-> 🔒 *Repositorio universitario privado — Código fuente y reportes de QA disponibles bajo petición.*
 
 Aplicación web bancaria para la gestión de transacciones y préstamos. Este proyecto destaca por su **fuerte enfoque en la calidad del software (QA) y la automatización (CI/CD)**.
 
@@ -43,3 +33,27 @@ Aplicación web bancaria para la gestión de transacciones y préstamos. Este pr
   - **Pruebas unitarias:** Implementé el conjunto completo de tests del método de retirada de fondos, cubriendo importes inválidos, superación del límite máximo, fondos insuficientes y envío correcto de notificaciones, usando Mockito para aislar las dependencias.
   - **TDD — Cálculo del tipo de interés:** Apliqué el ciclo Red-Green-Refactor para implementar la lógica que calcula el tipo de interés como la suma del interés base del banco más el Euribor obtenido de una API externa, mockeando el servicio para garantizar pruebas deterministas.
   - **Prueba de sistema E2E (Selenium):** Verifiqué que el sistema rechaza correctamente una transferencia cuando no hay saldo suficiente, comprobando el mensaje de error y que el saldo permanece inalterado tras el intento fallido.
+
+---
+
+### 🐳 Container Scanner
+
+Escaneo automatizado de vulnerabilidades en imágenes Docker con planes de mitigación generados por IA. Ejecuta Trivy contra una imagen, filtra las vulnerabilidades por severidad y usa Gemini para generar un diagnóstico y pasos concretos de remediación antes de que la imagen llegue a producción.
+
+**Tecnologías:** ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![Trivy](https://img.shields.io/badge/Trivy-1904DA?logo=trivy&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-required-2496ED?logo=docker&logoColor=white) ![Gemini](https://img.shields.io/badge/Google%20Gemini-AI-8E75B2?logo=googlegemini&logoColor=white)
+
+* **Escaneo automatizado:** Ejecuta Trivy sobre una imagen Docker y parsea el JSON de resultados.
+* **Filtrado dinámico por severidad:** Aísla las vulnerabilidades `HIGH`/`CRITICAL` a partir de los pesos de severidad de Trivy.
+* **Plan de mitigación con IA:** Envía las vulnerabilidades filtradas (top 5, para no saturar el prompt) a la API de Gemini, que actúa como un ingeniero DevSecOps y devuelve un resumen y 2 pasos concretos de solución.
+
+---
+
+### 🧪 Unit Test Generator
+
+Generador de unit tests JUnit 5 + Mockito para clases Java, usando IA para redactar el código del test a partir del análisis estático de la clase.
+
+**Tecnologías:** ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![Gemini](https://img.shields.io/badge/Google%20Gemini-AI-8E75B2?logo=googlegemini&logoColor=white)
+
+* **Parseo de código Java:** Usa `javalang` para extraer el nombre de la clase, los parámetros del constructor con más parámetros y todos los métodos públicos con sus tipos.
+* **Generación de tests con IA:** Construye un prompt con esa información y se lo pasa a Gemini, que redacta la clase de test completa siguiendo reglas estrictas: `@Mock` solo para dependencias complejas, patrón Given-When-Then (con sus excepciones para tests de excepción, funciones triviales y tests parametrizados), y cobertura de casos de éxito y de error.
+* **Escritura automática del archivo:** Limpia el bloque de código devuelto por la IA (elimina el markdown ```java) y guarda el test como `<NombreClase>Test.java` en la carpeta `output/`.
